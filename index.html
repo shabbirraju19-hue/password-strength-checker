@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Checker | Secure Your Accounts</title>
+    <meta name="description" content="Free online password strength checker. Test your password security, generate strong passwords, and protect your accounts from hackers.">
+    <meta name="keywords" content="password strength checker, password security, strong password generator, password tester">
+    <meta name="author" content="Shabbir">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Password Strength Checker | Secure Your Accounts">
+    <meta property="og:description" content="Test your password security and generate strong passwords instantly.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://shabbirraju19-hue.github.io/password-strength-checker/">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Password Strength Checker">
+    <meta name="twitter:description" content="Test password strength and generate secure passwords.">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* Password Input Section */
+        .input-section {
+            margin-bottom: 25px;
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .password-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .password-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+        
+        .toggle-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+        
+        .toggle-btn:hover {
+            opacity: 1;
+        }
+        
+        /* Strength Meter */
+        .strength-section {
+            margin-bottom: 25px;
+        }
+        
+        .strength-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .strength-text {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .strength-score {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 4px;
+            transition: all 0.4s ease;
+        }
+        
+        .progress-fill.weak {
+            background: linear-gradient(90deg, #e74c3c, #c0392b);
+            width: 25%;
+        }
+        
+        .progress-fill.fair {
+            background: linear-gradient(90deg, #f39c12, #e67e22);
+            width: 50%;
+        }
+        
+        .progress-fill.good {
+            background: linear-gradient(90deg, #3498db, #2980b9);
+            width: 75%;
+        }
+        
+        .progress-fill.strong {
+            background: linear-gradient(90deg, #27ae60, #219a52);
+            width: 100%;
+        }
+        
+        /* Requirements Checklist */
+        .requirements {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .requirements h3 {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .req-list {
+            list-style: none;
+        }
+        
+        .req-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            font-size: 14px;
+            color: #666;
+            transition: color 0.3s;
+        }
+        
+        .req-item.met {
+            color: #27ae60;
+        }
+        
+        .req-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            background: #e0e0e0;
+            color: #999;
+            transition: all 0.3s;
+        }
+        
+        .req-item.met .req-icon {
+            background: #27ae60;
+            color: white;
+        }
+        
+        /* Generator Section */
+        .generator-section {
+            border-top: 1px solid #e0e0e0;
+            padding-top: 25px;
+        }
+        
+        .generator-title {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .generated-password {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            word-break: break-all;
+            margin-bottom: 15px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: rgba(255,255,255,0.8);
+            font-size: 12px;
+        }
+        
+        .footer a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 480px) {
+            .card {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="header-icon">🔐</div>
+                <h1>Password Strength Checker</h1>
+                <p class="subtitle">Test your password security and generate strong passwords</p>
+            </div>
+            
+            <!-- Password Input -->
+            <div class="input-section">
+                <div class="input-wrapper">
+                    <input 
+                        type="password" 
+                        id="passwordInput" 
+                        class="password-input" 
+                        placeholder="Enter your password..."
+                        autocomplete="off"
+                    >
+                    <button class="toggle-btn" id="toggleBtn" title="Show/Hide Password">👁️</button>
+                </div>
+            </div>
+            
+            <!-- Strength Meter -->
+            <div class="strength-section">
+                <div class="strength-label">
+                    <span class="strength-text" id="strengthText">Enter a password</span>
+                    <span class="strength-score" id="strengthScore"></span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+            
+            <!-- Requirements Checklist -->
+            <div class="requirements">
+                <h3>📋 Password Requirements</h3>
+                <ul class="req-list">
+                    <li class="req-item" id="req-length">
+                        <span class="req-icon">○</span>
+                        <span>At least 8 characters</span>
+                    </li>
+                    <li class="req-item" id="req-uppercase">
+                        <span class="req-icon">○</span>
+                        <span>One uppercase letter (A-Z)</span>
+                    </li>
+                    <li class="req-item" id="req-lowercase">
+                        <span class="req-icon">○</span>
+                        <span>One lowercase letter (a-z)</span>
+                    </li>
+                    <li class="req-item" id="req-number">
+                        <span class="req-icon">○</span>
+                        <span>One number (0-9)</span>
+                    </li>
+                    <li class="req-item" id="req-special">
+                        <span class="req-icon">○</span>
+                        <span>One special character (!@#$...)</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Password Generator -->
+            <div class="generator-section">
+                <h3 class="generator-title">⚡ Generate Strong Password</h3>
+                <div class="generated-password" id="generatedPassword">Click generate to create a password</div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" id="generateBtn">Generate</button>
+                    <button class="btn btn-secondary" id="copyBtn" disabled>Copy</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Created with 💜 by <a href="https://github.com/shabbirraju19-hue" target="_blank">Shabbir</a></p>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">Copied to clipboard!</div>
+    
+    <script>
+        // DOM Elements
+        const passwordInput = document.getElementById('passwordInput');
+        const toggleBtn = document.getElementById('toggleBtn');
+        const strengthText = document.getElementById('strengthText');
+        const strengthScore = document.getElementById('strengthScore');
+        const progressFill = document.getElementById('progressFill');
+        const generatedPassword = document.getElementById('generatedPassword');
+        const generateBtn = document.getElementById('generateBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const toast = document.getElementById('toast');
+        
+        // Requirement elements
+        const reqs = {
+            length: document.getElementById('req-length'),
+            uppercase: document.getElementById('req-uppercase'),
+            lowercase: document.getElementById('req-lowercase'),
+            number: document.getElementById('req-number'),
+            special: document.getElementById('req-special')
+        };
+        
+        // Toggle password visibility
+        toggleBtn.addEventListener('click', () => {
+            const type = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = type;
+            toggleBtn.textContent = type === 'password' ? '👁️' : '🙈';
+        });
+        
+        // Check password strength
+        function checkStrength(password) {
+            const checks = {
+                length: password.length >= 8,
+                uppercase: /[A-Z]/.test(password),
+                lowercase: /[a-z]/.test(password),
+                number: /[0-9]/.test(password),
+                special: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)
+            };
+            
+            const score = Object.values(checks).filter(Boolean).length;
+            
+            return { checks, score };
+        }
+        
+        // Update UI
+        function updateUI(password) {
+            const { checks, score } = checkStrength(password);
+            
+            // Update requirements
+            Object.keys(checks).forEach(key => {
+                const el = reqs[key];
+                const icon = el.querySelector('.req-icon');
+                if (checks[key]) {
+                    el.classList.add('met');
+                    icon.textContent = '✓';
+                } else {
+                    el.classList.remove('met');
+                    icon.textContent = '○';
+                }
+            });
+            
+            // Update strength meter
+            progressFill.className = 'progress-fill';
+            
+            if (password.length === 0) {
+                strengthText.textContent = 'Enter a password';
+                strengthScore.textContent = '';
+            } else if (score <= 2) {
+                progressFill.classList.add('weak');
+                strengthText.textContent = 'Weak';
+                strengthText.style.color = '#e74c3c';
+                strengthScore.textContent = `${score}/5`;
+            } else if (score === 3) {
+                progressFill.classList.add('fair');
+                strengthText.textContent = 'Fair';
+                strengthText.style.color = '#f39c12';
+                strengthScore.textContent = `${score}/5`;
+            } else if (score === 4) {
+                progressFill.classList.add('good');
+                strengthText.textContent = 'Good';
+                strengthText.style.color = '#3498db';
+                strengthScore.textContent = `${score}/5`;
+            } else {
+                progressFill.classList.add('strong');
+                strengthText.textContent = 'Strong';
+                strengthText.style.color = '#27ae60';
+                strengthScore.textContent = `${score}/5`;
+            }
+        }
+        
+        // Input event listener
+        passwordInput.addEventListener('input', (e) => {
+            updateUI(e.target.value);
+        });
+        
+        // Generate strong password
+        function generatePassword() {
+            const length = 16;
+            const uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const lowercase = 'abcdefghijklmnopqrstuvwxyz';
+            const numbers = '0123456789';
+            const special = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+            
+            const all = uppercase + lowercase + numbers + special;
+            let password = '';
+            
+            // Ensure at least one of each type
+            password += uppercase[Math.floor(Math.random() * uppercase.length)];
+            password += lowercase[Math.floor(Math.random() * lowercase.length)];
+            password += numbers[Math.floor(Math.random() * numbers.length)];
+            password += special[Math.floor(Math.random() * special.length)];
+            
+            // Fill the rest
+            for (let i = 4; i < length; i++) {
+                password += all[Math.floor(Math.random() * all.length)];
+            }
+            
+            // Shuffle
+            password = password.split('').sort(() => Math.random() - 0.5).join('');
+            
+            return password;
+        }
+        
+        generateBtn.addEventListener('click', () => {
+            const password = generatePassword();
+            generatedPassword.textContent = password;
+            copyBtn.disabled = false;
+            
+            // Also update the main input
+            passwordInput.value = password;
+            passwordInput.type = 'text';
+            toggleBtn.textContent = '🙈';
+            updateUI(password);
+        });
+        
+        // Copy to clipboard
+        copyBtn.addEventListener('click', async () => {
+            const text = generatedPassword.textContent;
+            if (text && text !== 'Click generate to create a password') {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    showToast('Copied to clipboard!');
+                } catch (err) {
+                    // Fallback
+                    const textarea = document.createElement('textarea');
+                    textarea.value = text;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    showToast('Copied to clipboard!');
+                }
+            }
+        });
+        
+        // Show toast notification
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
